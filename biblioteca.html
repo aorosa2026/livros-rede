@@ -591,7 +591,8 @@ function renderTudo() {
   $('#fCol').classList.toggle('hidden', !colecoes.length);
   $('#btnInf').classList.toggle('on', ler('rede_inf') === '1');
   $('#btnNov').classList.toggle('on', ler('rede_nov') === '1');
-  const nNovos = DB.livros.filter(ehNovo).length;
+  // número de novidades da biblioteca escolhida no topo (em "Toda a rede": de todas)
+  const nNovos = DB.livros.filter(l => ehNovo(l) && noEscopo(l.biblioteca)).length;
   $('#bolNovo').classList.toggle('hidden', !nNovos); $('#bolNovo').textContent = '🆕 ' + nNovos;
   pesquisar(); renderReservas(); renderEmprestados(); renderRecebidos();
 }
